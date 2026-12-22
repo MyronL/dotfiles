@@ -1,0 +1,24 @@
+# tuicr — Terminal UI for Code Reviews
+# Config lives at ~/.config/tuicr/config.toml (XDG). Custom themes go in ~/.config/tuicr/themes/.
+# Review session state lives in ~/Library/Application Support/tuicr/ and is NOT tracked here.
+
+# Homebrew manages the tuicr version, so skip the built-in update check.
+no_update_check = true
+
+# --- Common options (uncomment to customize; defaults apply otherwise) ---
+# theme = "tokyo-night"            # bundled themes resolve first, then ~/.config/tuicr/themes/
+# appearance = "system"           # light | dark | system (used when no explicit theme)
+# leader = " "                    # single-character leader key
+# diff_view = "side-by-side"      # unified | side-by-side
+# show_file_list = true
+# ignore_whitespace = false
+# cursor_line = true
+# mouse = true
+# scroll_offset = 3
+# username = "Myron"              # author stamped on comments (agents override via --username)
+
+# --- Comment classification (optional) ---
+# [[comment_types]]
+# label = "nit"
+# definition = "Minor / non-blocking"
+# color = "yellow"

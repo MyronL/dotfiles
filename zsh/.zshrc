@@ -1,6 +1,10 @@
-# Auto-attach to tmux: attach existing session or create new one
-if [[ -z "$TMUX" ]] && command -v tmux &>/dev/null; then
-  tmux attach-session 2>/dev/null || tmux new-session
+# Auto-attach to tmux (attach existing session or create new one), only in Ghostty and WezTerm,
+# so Claude's, VS Code's and other embedded terminals get a plain shell
+if [[ -z "$TMUX" && -o interactive && -t 1 ]] && command -v tmux &>/dev/null; then
+  case "$TERM_PROGRAM" in
+    ghostty|WezTerm)
+      tmux attach-session 2>/dev/null || tmux new-session ;;
+  esac
 fi
 
 EDITOR='nvim'
@@ -71,3 +75,6 @@ chpwd_functions+=(_mise_prompt_install)
 
 # zoxide must be last — it wraps `cd` and breaks if anything re-defines it after
 eval "$(zoxide init zsh --cmd cd)"
+
+# sentry
+fpath=("/Users/myronloke/.local/share/zsh/site-functions" $fpath); if [[ -o interactive ]]; then if ! (( $+functions[compdef] )); then autoload -Uz compinit; compinit; fi; autoload -Uz _sentry; compdef _sentry sentry; fi
