@@ -84,6 +84,8 @@ Host github.com-work
 
 Custom statusline with Catppuccin Mocha colors showing directory, git branch (with worktree and status counts), language/runtime detection, lines changed with net indicator, context window usage with early degradation warnings, native rate limit tracking (5-hour and 7-day usage percentage with reset countdown), model tier glyph, and session duration.
 
+Also includes the `/do-ticket` and `/watch-pr` commands and the `review` skill. They hold no repo-specific details: `/do-ticket` and `/watch-pr` read those from `.claude/do-ticket-profile.md` in the repo they run in, when it has one.
+
 ### SketchyBar
 
 Lua-based macOS menu bar replacement with Catppuccin Mocha theme and [SbarLua](https://github.com/FelixKratz/SbarLua). Left side shows Apple menu, color-coded AeroSpace workspaces (with app icons), and focused app. Right side shows calendar, WiFi, volume (scroll-to-adjust), CPU, battery, notifications (Outlook/Teams/Slack badge aggregation), weather (via WeatherKit/Swift), DND status, meeting indicator, microphone toggle, and media player with playback controls. Click any widget for a detail popup (IP address, top processes, battery health, forecast details, etc.). Smooth `tanh` animations for workspace changes, track changes, and notification bounces.
