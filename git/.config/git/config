@@ -18,6 +18,9 @@
 [include]
     path = ~/.config/delta/themes.gitconfig
 
+[includeIf "gitdir:~/chg/"]
+    path = ~/.config/git/config-chg
+
 [delta]
     navigate = true  # use n and N to move between diff sections
     features = tokyonight-night
@@ -37,3 +40,9 @@
 
 [rerere]
     enabled = true
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential

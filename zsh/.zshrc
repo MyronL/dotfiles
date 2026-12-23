@@ -7,7 +7,8 @@ if [[ -z "$TMUX" && -o interactive && -t 1 ]] && command -v tmux &>/dev/null; th
   esac
 fi
 
-EDITOR='nvim'
+export EDITOR='nvim'
+export VISUAL='nvim'
 export XDG_CONFIG_HOME="$HOME/.config"
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 
@@ -78,3 +79,6 @@ eval "$(zoxide init zsh --cmd cd)"
 
 # sentry
 fpath=("/Users/myronloke/.local/share/zsh/site-functions" $fpath); if [[ -o interactive ]]; then if ! (( $+functions[compdef] )); then autoload -Uz compinit; compinit; fi; autoload -Uz _sentry; compdef _sentry sentry; fi
+
+# Machine-local overrides (untracked, e.g. work-specific env vars/credentials)
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

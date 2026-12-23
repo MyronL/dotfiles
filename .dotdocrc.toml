@@ -1,0 +1,54 @@
+# dotdoc configuration
+# Copy to `.dotdocrc.toml` at the root of your dotfiles repo.
+# All paths are relative to `repo_root` unless otherwise noted.
+
+repo_root = "."
+version   = 1
+
+# Map source files to their format. Globs are resolved relative to repo_root.
+[files]
+zsh       = ["zsh/.zshrc", "zsh/.zprofile", "zsh/**/*.zsh"]
+aerospace = ["aerospace/.aerospace.toml"]
+tmux      = ["tmux/.tmux.conf", "tmux/*.conf"]
+nvim      = ["nvim/**/*.lua", "nvim/**/*.vim"]
+brewfile  = ["Brewfile"]
+
+# Drift detection: compare files at `scan_roots` against `tracked_symlink_root`.
+# A file is "drifted" if it's a regular file where we'd expect a symlink into the repo.
+[drift]
+tracked_symlink_root = "~/dotfiles"
+scan_roots           = ["~/.config"]
+ignore               = [".DS_Store", "**/*.log", "**/*.cache"]
+
+# Per-rule severity overrides. Valid values: error, warn, info, off.
+# Each rule gets its own [rules."<id>"] table; `severity` is the only key
+# today. Unknown ids surface as `meta/config-warning` diagnostics rather
+# than parse errors.
+[rules."shadow/cross-layer"]
+severity = "error"
+
+[rules."shadow/within-layer"]
+severity = "error"
+
+[rules."shadow/alias-alias"]
+severity = "warn"
+
+[rules."dead/broken-source"]
+severity = "error"
+
+[rules."dead/missing-binary"]
+severity = "warn"
+
+[rules."drift/untracked"]
+severity = "warn"
+
+# Suppress a rule entirely with `severity = "off"`:
+# [rules."meta/partial-coverage"]
+# severity = "off"
+
+# Override how Brewfile packages resolve to binary names (for `dead/missing-binary`).
+# Only needed when the binary name differs from the package name.
+[binaries]
+rg = { pkg = "ripgrep" }
+fd = { pkg = "fd" }
+eza = { pkg = "eza" }

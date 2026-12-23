@@ -5,8 +5,9 @@
 # Homebrew manages the tuicr version, so skip the built-in update check.
 no_update_check = true
 
+theme = "tokyo-night-storm" # closest bundled match to TokyoNight Night used by bat, delta, glow, ghostty, wezterm, neovim
+
 # --- Common options (uncomment to customize; defaults apply otherwise) ---
-# theme = "tokyo-night"            # bundled themes resolve first, then ~/.config/tuicr/themes/
 # appearance = "system"           # light | dark | system (used when no explicit theme)
 # leader = " "                    # single-character leader key
 # diff_view = "side-by-side"      # unified | side-by-side

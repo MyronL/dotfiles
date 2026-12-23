@@ -8,9 +8,57 @@
     "sessionUrl": false
   },
   "permissions": {
+    "allow": [
+      "mcp__plugin_slack_slack__slack_get_reactions",
+      "mcp__plugin_slack_slack__slack_list_channel_members",
+      "mcp__plugin_slack_slack__slack_list_user_channels",
+      "mcp__plugin_slack_slack__slack_read_canvas",
+      "mcp__plugin_slack_slack__slack_read_channel",
+      "mcp__plugin_slack_slack__slack_read_file",
+      "mcp__plugin_slack_slack__slack_read_list",
+      "mcp__plugin_slack_slack__slack_read_list_comments",
+      "mcp__plugin_slack_slack__slack_read_thread",
+      "mcp__plugin_slack_slack__slack_read_user_profile",
+      "mcp__plugin_slack_slack__slack_search_channels",
+      "mcp__plugin_slack_slack__slack_search_emojis",
+      "mcp__plugin_slack_slack__slack_search_public",
+      "mcp__plugin_slack_slack__slack_search_public_and_private",
+      "mcp__plugin_slack_slack__slack_search_users"
+    ],
+    "ask": [
+      "mcp__plugin_slack_slack__slack_add_list_comment",
+      "mcp__plugin_slack_slack__slack_add_list_record",
+      "mcp__plugin_slack_slack__slack_add_reaction",
+      "mcp__plugin_slack_slack__slack_complete_file_upload",
+      "mcp__plugin_slack_slack__slack_create_canvas",
+      "mcp__plugin_slack_slack__slack_create_conversation",
+      "mcp__plugin_slack_slack__slack_create_list",
+      "mcp__plugin_slack_slack__slack_get_file_upload_url",
+      "mcp__plugin_slack_slack__slack_schedule_message",
+      "mcp__plugin_slack_slack__slack_send_message",
+      "mcp__plugin_slack_slack__slack_send_message_draft",
+      "mcp__plugin_slack_slack__slack_update_canvas",
+      "mcp__plugin_slack_slack__slack_update_list",
+      "mcp__plugin_slack_slack__slack_update_list_comment",
+      "mcp__plugin_slack_slack__slack_update_list_record"
+    ],
     "defaultMode": "auto"
   },
   "model": "opus[1m]",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/claude-git-guard.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline-starship.sh",
@@ -20,7 +68,10 @@
     "swift-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "codex@openai-codex": true,
-    "hostinger@claude-plugins-official": true
+    "hostinger@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "cc-plugin-you-should-know@builtin": true,
+    "slack@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
@@ -46,5 +97,6 @@
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
-  "switchModelsOnFlag": false
+  "switchModelsOnFlag": false,
+  "preferredNotifChannel": "terminal_bell"
 }

@@ -2,3 +2,4 @@
 lazy-lock.json
 ssh/.ssh/sockets/*
 !ssh/.ssh/sockets/.gitkeep
+git/.config/git/config-chg
