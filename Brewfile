@@ -1,7 +1,12 @@
-tap "FelixKratz/formulae"
+# Homebrew only loads third-party packages it is told to trust, so name each one here.
+tap "ariga/tap", trusted: { formula: ["atlas"] }
+tap "felixkratz/formulae", trusted: { formula: ["borders", "sketchybar"] }
+tap "hashicorp/tap", trusted: { formula: ["vault"] }
+tap "nikitabobko/tap", trusted: { cask: ["aerospace"] }
 
+brew "ariga/tap/atlas"
 brew "bat"
-brew "borders"
+brew "felixkratz/formulae/borders"
 brew "colima"
 brew "difftastic"
 brew "docker"
@@ -34,19 +39,20 @@ brew "openjdk@21"
 brew "prettier"
 brew "prettierd"
 brew "ripgrep"
-brew "sketchybar"
+brew "felixkratz/formulae/sketchybar"
 brew "snowflake-cli"
 brew "starship"
 brew "stow"
 brew "tealdeer"
 brew "tmux"
 brew "tuicr"
+brew "hashicorp/tap/vault"
 brew "zoxide"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 brew "zsh-vi-mode"
 
-cask "aerospace"
+cask "nikitabobko/tap/aerospace"
 cask "codex"
 cask "font-meslo-lg-nerd-font"
 cask "font-sketchybar-app-font"
