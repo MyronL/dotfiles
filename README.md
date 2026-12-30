@@ -80,6 +80,8 @@ Host github.com-work
     IdentityFile ~/.ssh/id_ed25519_work
 ```
 
+A pre-commit hook (`.githooks/pre-commit`) refuses to add a private network or Tailscale address, a private key or a token, and leaves Claude Code's `autoMode` notes about private projects out of the committed `settings.json`.
+
 ### Claude Code
 
 Custom statusline with Catppuccin Mocha colors showing directory, git branch (with worktree and status counts), language/runtime detection, lines changed with net indicator, context window usage with early degradation warnings, native rate limit tracking (5-hour and 7-day usage percentage with reset countdown), model tier glyph, and session duration.
