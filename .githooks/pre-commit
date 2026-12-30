@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Keep private details out of this public repo.
+
+1. Claude Code writes notes about private projects into settings.json (`autoMode`). They are
+   left out of the commit; the file on disk keeps them.
+2. A commit that adds a private network address, a Tailscale name, a private key or a token
+   is refused. Host addresses belong in ~/.ssh/config.local, which isn't tracked.
+
+A false match: `git commit --no-verify` (that also skips step 1).
+"""
+
+import json
+import re
+import subprocess
+import sys
+
+SETTINGS = "claude/.claude/settings.json"
+PRIVATE_KEYS = ("autoMode",)
+OCTETS = r"\.\d{1,3}\.\d{1,3}"
+PATTERNS = {
+    "private network address": rf"(?<![\d.])(?:10\.\d{{1,3}}|192\.168|172\.(?:1[6-9]|2\d|3[01])){OCTETS}(?![\d.])",
+    "Tailscale address": rf"(?<![\d.])100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]){OCTETS}(?![\d.])",
+    "Tailscale name": r"[\w-]+\.ts\.net\b",
+    "private key": r"BEGIN [A-Z ]*PRIVATE KEY",
+    "token": r"\b(?:gh[pousr]_|github_pat_|sk-|AKIA|xox[abps]-|tskey-)[\w-]{12,}",
+}
+
+
+def git(*args: str, stdin: str | None = None) -> str:
+    done = subprocess.run(
+        ["git", *args], check=False, input=stdin, capture_output=True, text=True, errors="replace"
+    )
+    if done.returncode:
+        sys.exit(f"pre-commit: git {args[0]} failed: {done.stderr.strip()}")
+    return done.stdout
+
+
+def staged() -> list[str]:
+    return git("diff", "--cached", "--name-only", "--diff-filter=d", "-z").split("\0")[:-1]
+
+
+def strip_settings() -> None:
+    try:
+        settings = json.loads(git("show", f":{SETTINGS}"))
+    except json.JSONDecodeError as error:
+        sys.exit(f"pre-commit: {SETTINGS} isn't valid JSON: {error}")
+    found = [key for key in PRIVATE_KEYS if settings.pop(key, None) is not None]
+    if not found:
+        return
+    text = json.dumps(settings, indent=2, ensure_ascii=False) + "\n"
+    blob = git("hash-object", "-w", "--stdin", stdin=text).strip()
+    git("update-index", "--cacheinfo", f"100644,{blob},{SETTINGS}")
+    print(f"pre-commit: left {', '.join(found)} out of {SETTINGS} (your file keeps it)")
+    if not git("diff", "--cached", "--name-only"):
+        sys.exit("pre-commit: nothing else to commit")
+
+
+def findings() -> list[str]:
+    found, path, line = [], "", 0
+    for row in git("diff", "--cached", "-U0", "--no-color", "--no-ext-diff", "--no-prefix").splitlines():
+        if row.startswith("+++ "):
+            path = row[4:]
+        elif hunk := re.match(r"@@ -\S+ \+(\d+)", row):
+            line = int(hunk[1])
+        elif row.startswith("+"):
+            found += [f"  {path}:{line}: {name}" for name, p in PATTERNS.items() if re.search(p, row)]
+            line += 1
+    return found
+
+
+if SETTINGS in staged():
+    strip_settings()
+if problems := findings():
+    print("pre-commit: this repo is public, and the commit adds private details:")
+    print("\n".join(problems))
+    sys.exit("Move them to an untracked file (~/.ssh/config.local for hosts), then commit again.")
